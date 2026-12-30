@@ -1,4 +1,6 @@
 # Tiroot SLP • local architecture v1
+
+[Setup Hermes + PStack + T3 Code (Tiếng Việt)](docs/setup-pstack.md)
 Architecture and execution contract, not a running autonomous controller. Keep the existing notifier intact. Entry: plans/slp/00-contract.md. T3 transport: docs/t3-v1.md.
 
 Human → Quả Quả (intent, safety, acceptance) → Lead (integration and dependency decisions; Harison is proposed, not connected) → Pi peers in T3 (one writer per scope; independent read-only reviewer). Routine observes transitions only. PStack supplies engineering playbooks, not transport. No change to upstream plugins.
