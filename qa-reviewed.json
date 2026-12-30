@@ -1,0 +1,17 @@
+{
+  "spinupmail": {
+    "sha": "64eaf81e516786b421a014b31d781b07f53d04f9f4f0623a48df9160545d5229",
+    "review": "run:thread:mcp%3A52b2ba72-06e2-4cc6-8dff-2ff2802647c7:ordinal:1",
+    "blocked": "run:thread:mcp%3Acf494518-3623-4ee3-ae07-798b6d8a2ca4:ordinal:2"
+  },
+  "tiroot-auth": {
+    "sha": "5b87cee90a49952b8d8b702ea646c53ea7e134309d60ad437e14352da07ed999",
+    "blocked": "run:thread:mcp%3A07369a48-8985-45da-bbdc-e3991a6650ae:ordinal:2",
+    "review": "run:thread:mcp%3Abd4fe570-9c8c-4b20-bbfa-c3c6158e7a80:ordinal:1"
+  },
+  "voice-studio": {
+    "sha": "f911b3351ebc9c305ce801428d6a1ce25051aa15a49a6bd1630290a8183004fb",
+    "review": "run:thread:mcp%3A84e72b6a-b1b0-4a40-9a33-d95f3c680c3b:ordinal:1",
+    "blocked": "run:thread:mcp%3Af527c760-e01a-4019-86df-043e883cf2a8:ordinal:2"
+  }
+}

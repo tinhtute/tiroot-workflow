@@ -289,6 +289,19 @@ def latest_migration(rows):
 # tick computation
 
 
+def reviewed_limit(repo, migration, jobs, projects_root):
+    if not migration: return None
+    try:
+        rule = json.loads(Path(__file__).with_name('qa-reviewed.json').read_text())[repo]
+        if migration['latestRunId'] != rule['blocked']: return None
+        if not any(j['latestRunId']==rule['review'] and j['status']=='completed' and not j['waitingForInput'] for j in jobs): return None
+        report = Path(projects_root)/repo/'qa/obscura-fix/report.md'
+        if report.is_symlink() or hashlib.sha256(report.read_bytes()).hexdigest()!=rule['sha']: return None
+        return {'tiroot-auth':'Obscura · popup, checkbox', 'spinupmail':'Obscura · phím Tab', 'voice-studio':'Obscura · dither, focus'}[repo]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def batch_signature(jobs):
     values = list(jobs.values())
     if not values:
@@ -338,11 +351,14 @@ def compute(state, collected, now, projects_root):
             and report_has_blocked(Path(projects_root) / repo / MIGRATION_REPORT)
         )
 
+        limit = reviewed_limit(repo, migration, jobs, projects_root) if migration_blocked else None
         repo_jobs = {}
         for job in jobs:
             key = f"{repo}/{job['threadId']}"
             blocked = bool(migration and job["threadId"] == migration["threadId"] and migration_blocked)
             verdict = evaluate(job, now, blocked)
+            if limit and verdict == 'blocked':
+                job['label'] = limit
             snapshot = {
                 **job,
                 "blocked": blocked,
@@ -361,6 +377,7 @@ def compute(state, collected, now, projects_root):
             elif (
                 previous.get("latestRunId") != snapshot["latestRunId"]
                 or previous.get("verdict") != verdict
+                or (blocked and previous.get('label') != job['label'])
             ):
                 rows.append((repo, snapshot["label"], verdict))
             new_jobs[key] = snapshot
